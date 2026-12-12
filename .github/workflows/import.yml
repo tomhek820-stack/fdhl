@@ -1,0 +1,70 @@
+name: import
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          set -uf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p vendor catalog
+          failed=""
+          add() {
+            cat="$1"; repo="$2"; shift 2
+            name=${repo//\//__}
+            dest="vendor/$cat/$name"
+            tmp=$(mktemp -d)
+            echo "== $repo"
+            if [ $# -eq 0 ]; then
+              git clone -q --depth 1 "https://github.com/$repo.git" "$tmp" || { failed="$failed $repo"; return 0; }
+            else
+              { git clone -q --depth 1 --filter=blob:none --sparse "https://github.com/$repo.git" "$tmp" && git -C "$tmp" sparse-checkout set "$@"; } || { failed="$failed $repo"; return 0; }
+            fi
+            sha=$(git -C "$tmp" rev-parse --short HEAD)
+            find "$tmp" \( -name .git -o -name .github -o -name node_modules \) -prune -exec rm -rf {} +
+            find "$tmp" \( -name .gitignore -o -name .gitattributes -o -name .gitmodules \) -delete
+            find "$tmp" -type f -size +95M -delete
+            rm -rf "$dest"; mkdir -p "vendor/$cat"; mv "$tmp" "$dest"
+            find "$dest" -type f | sort > "catalog/${cat}__${name}.txt"
+            echo "- $repo @ $sha" >> SOURCES.md
+            git add -f "$dest" catalog SOURCES.md
+            git commit -qm "add $repo" && git push -q || { failed="$failed $repo"; git reset -q --hard '@{u}'; }
+          }
+          # الحركات
+          add motion greensock/GSAP
+          add motion juliangarnier/anime
+          add motion motiondivision/motion
+          add motion animate-css/animate.css
+          add motion airbnb/lottie-web src build
+          add motion remotion-dev/remotion packages/transitions packages/shapes packages/paths packages/noise packages/motion-blur packages/animation-utils packages/lottie
+          add 3d mrdoob/three.js src examples/jsm
+          # الانتقالات
+          add transitions gl-transitions/gl-transitions
+          # الأشكال والرسم
+          add shapes veltman/flubber
+          add shapes d3/d3-shape
+          add shapes rough-stuff/rough
+          add effects catdad/canvas-confetti
+          # الأيقونات والرموز
+          add icons lucide-icons/lucide icons
+          add icons tabler/tabler-icons icons
+          add icons phosphor-icons/core assets
+          add icons twbs/icons icons
+          add icons tailwindlabs/heroicons optimized
+          add icons feathericons/feather icons
+          add brands simple-icons/simple-icons icons
+          add iconsets iconify/icon-sets json
+          # الرسوم التعبيرية
+          add emoji microsoft/fluentui-emoji --no-cone '*.svg' 'LICENSE*'
+          add emoji jdecked/twemoji assets/svg
+          # الخطوط العربية
+          add fonts google/fonts ofl/cairo ofl/tajawal ofl/ibmplexsansarabic
+          printf '%s\n' "# قواعد المكتبة" "- ابحث في catalog/ بـ grep ولا تقرأ vendor كاملاً." "- انسخ إلى الفيديو ما يحتاجه فقط." "- راجع LICENSE لكل مصدر قبل استخدامه." > AGENTS.md
+          git add AGENTS.md
+          git diff --cached --quiet || { git commit -qm "add AGENTS.md" && git push -q; }
+          if [ -n "$failed" ]; then echo "FAILED:$failed"; exit 1; fi
