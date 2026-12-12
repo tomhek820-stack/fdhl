@@ -7,3 +7,4 @@
 - mrdoob/three.js @ 6574ba7
 - gl-transitions/gl-transitions @ f95aa4a
 - veltman/flubber @ 0cadadf
+- d3/d3-shape @ 4897863
