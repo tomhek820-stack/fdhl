@@ -1,3 +1,4 @@
 - greensock/GSAP @ 5e6c35f
 - juliangarnier/anime @ bfe3979
 - motiondivision/motion @ e8b778f
+- animate-css/animate.css @ 3f8ab23
