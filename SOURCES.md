@@ -5,3 +5,4 @@
 - airbnb/lottie-web @ bede03d
 - remotion-dev/remotion @ 45d2b69
 - mrdoob/three.js @ 6574ba7
+- gl-transitions/gl-transitions @ f95aa4a
