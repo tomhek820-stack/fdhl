@@ -4,3 +4,4 @@
 - animate-css/animate.css @ 3f8ab23
 - airbnb/lottie-web @ bede03d
 - remotion-dev/remotion @ 45d2b69
+- mrdoob/three.js @ 6574ba7
