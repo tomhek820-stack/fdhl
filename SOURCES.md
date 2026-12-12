@@ -2,3 +2,4 @@
 - juliangarnier/anime @ bfe3979
 - motiondivision/motion @ e8b778f
 - animate-css/animate.css @ 3f8ab23
+- airbnb/lottie-web @ bede03d
