@@ -14,3 +14,4 @@
 - tabler/tabler-icons @ 39628b9
 - phosphor-icons/core @ 2b75f3a
 - twbs/icons @ 6cfbca3
+- tailwindlabs/heroicons @ 616b7a4
