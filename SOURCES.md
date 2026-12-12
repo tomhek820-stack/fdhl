@@ -9,3 +9,4 @@
 - veltman/flubber @ 0cadadf
 - d3/d3-shape @ 4897863
 - rough-stuff/rough @ 56a2762
+- catdad/canvas-confetti @ 20eebad
