@@ -18,3 +18,4 @@
 - feathericons/feather @ 3dc050d
 - simple-icons/simple-icons @ 7dad6e3
 - iconify/icon-sets @ 54a027c
+- microsoft/fluentui-emoji @ 1ffb34c7
