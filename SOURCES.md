@@ -20,3 +20,4 @@
 - iconify/icon-sets @ 54a027c
 - microsoft/fluentui-emoji @ 1ffb34c7
 - jdecked/twemoji @ b6b55fe
+- google/fonts @ 97b86ff
