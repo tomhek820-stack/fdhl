@@ -11,3 +11,4 @@
 - rough-stuff/rough @ 56a2762
 - catdad/canvas-confetti @ 20eebad
 - lucide-icons/lucide @ bc3f401
+- tabler/tabler-icons @ 39628b9
