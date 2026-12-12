@@ -16,3 +16,4 @@
 - twbs/icons @ 6cfbca3
 - tailwindlabs/heroicons @ 616b7a4
 - feathericons/feather @ 3dc050d
+- simple-icons/simple-icons @ 7dad6e3
